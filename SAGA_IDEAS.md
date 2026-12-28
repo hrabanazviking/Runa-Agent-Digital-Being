@@ -114,3 +114,18 @@ Source revision: Default branch `development` at [`9c1e62f1fb08`](https://github
 6. In generate_assignment_content and description_for_assignment validate assignment indices instead of silently cycling task templates via modulo, preserving the expected assignment sequence; test five valid and two invalid indices.
 7. In generate_course_file assemble the document before creating the output directory and stage its write, so an interrupted ordinary generation leaves the previous lecture file readable; check with a temporary fixture and injected write error.
 8. In generate_course_file label automatically generated teaching text as a scaffold separate from verified sources, including template version in document metadata; snapshot a synthetic course and check the distinction is visible.
+
+## 2026-12-28
+
+Default branch `development` at [`ee3fe099f69b`](https://github.com/hrabanazviking/Runa-Agent-Digital-Being/tree/ee3fe099f69b96349949fcefff24858064704479); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned source/document review; static, proposal only; cumulative SAGA_IDEAS.md checked.
+
+1. Documentation/implementation contract: in docs/architecture/DOMAIN_MAP.md §2 specify per-store recorded migration checksum and execution receipt rather than only a version, so a changed migration body cannot silently reuse an ID; test synthetic migration metadata.
+2. Documentation/implementation contract: in §8 distinguish adapter quarantine after an import failure from authentication failure, avoiding automatic retry storms for missing dependencies; test stub adapters with two failure categories.
+3. Documentation/implementation contract: in §11 define propagation of typed config revision references to read-only surface consumers, so concurrent view and worker do not report mismatched settings; check mocked reload vs existing snapshot.
+4. Documentation/implementation contract: in docs/architecture/DOMAIN_MAP.md §9 require declared plugin capability inventory to be checked against loader support before initialization, rather than discovering unsupported capability during work; test a toy plugin manifest with unavailable optional capability.
+5. Documentation/implementation contract: in §10 preserve a stable typed error category and redacted independent log context when a skill crosses kernel boundaries, so a recoverable skill failure is not classified as core shutdown; test synthetic callback failures.
+6. Documentation: in docs/REPO_MAP.md map generated versus maintained directories separately so automated repository-shape checks do not mistake absent build outputs for missing source; check a minimal checkout and a generated-output checkout.
+
+Limitations: Documentation/contract proposals labeled, not code defects or executed tests.
