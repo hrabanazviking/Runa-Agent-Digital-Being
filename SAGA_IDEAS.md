@@ -129,3 +129,17 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned source
 6. Documentation: in docs/REPO_MAP.md map generated versus maintained directories separately so automated repository-shape checks do not mistake absent build outputs for missing source; check a minimal checkout and a generated-output checkout.
 
 Limitations: Documentation/contract proposals labeled, not code defects or executed tests.
+
+## 2026-12-29
+
+Default branch `development` at [`612fff662d15`](https://github.com/hrabanazviking/Runa-Agent-Digital-Being/tree/612fff662d159d04d4ba3e869fda8607feb79b89); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Design/tooling: pyproject.toml, src/runa/__main__.py, docs/architecture/DATA_FLOW.md; cumulative SAGA_IDEAS.md checked.
+
+1. Bootstrap/tooling: extend prior clean-wheel entry-point check to verify equivalent exit code and argument forwarding between the console script in pyproject.toml and module dispatch in src/runa/__main__.py, including help and invalid arguments; use a synthetic CLI entrypoint fixture without inference.
+2. Bootstrap/tooling: in pyproject.toml [tool.pytest.ini_options] distinguish model-provider-required tests from offline-only smoke tests using a single matrix profile; verify collection categories without contacting a model.
+3. Bootstrap/tooling: in pyproject.toml [tool.coverage.run] track service shell and adapter imports independently so a structural bootstrap package is not reported as implemented backend functionality; verify an empty stub module fixture.
+4. Design-only: in docs/architecture/DATA_FLOW.md §2.2 distinguish the acknowledgement timestamp from final reply timestamp and persist both durations in a receipt; check a synthetic fast acknowledgement and slow completion.
+5. Design-only: in §4 add a retry queue state for a failed write that is observable separately from last consistent read, preventing read availability being confused with write durability; test an injected writer failure.
+
+Limitations: Static proposal-only inspection; no code executed, fewer than ten where warranted.
