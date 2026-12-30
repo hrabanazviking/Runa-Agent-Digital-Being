@@ -143,3 +143,26 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Design/toolin
 5. Design-only: in §4 add a retry queue state for a failed write that is observable separately from last consistent read, preventing read availability being confused with write durability; test an injected writer failure.
 
 Limitations: Static proposal-only inspection; no code executed, fewer than ten where warranted.
+
+
+## 2026-12-30
+
+Default branch `development` at [`544b855d288a`](https://github.com/hrabanazviking/Runa-Agent-Digital-Being/tree/544b855d288ac24524a607197a57e342ab92ddd7); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static sample: src/runa/__main__.py, pyproject.toml, docs/REPO_MAP.md; cumulative SAGA_IDEAS.md reviewed; no execution.
+
+1. **pyproject.toml [tool.hatch.build.targets.wheel]** — Add artifact-content contract for required package data independent of successful entry-point import.
+   - Payoff: Detect installable but incomplete distributions.
+   - Check: Compare archive manifest against package path contract.
+2. **pyproject.toml [tool.mypy]** — Include a CI rule checking classifier-supported minimum Python and mypy target remain aligned.
+   - Payoff: Prevent metadata claiming broader minimum support than code checks.
+   - Check: Fixture with mismatched target and package minimum.
+3. **pyproject.toml [tool.ruff]** — Explicitly document intended handling of generated research Python versus runtime source.
+   - Payoff: Avoid accidental broad lint exemptions.
+   - Check: Compare a generated research path and maintained runtime module.
+4. **pyproject.toml [tool.coverage.report]** — Report excluded NotImplementedError paths as scaffold progress metric separate from coverage percent.
+   - Payoff: Avoid inflating perceived implementation completeness.
+   - Check: Use a stub and an implemented function fixture.
+
+Coverage note: 4 substantive proposals supported by this sampled scope; no padding or runtime proof.
+
