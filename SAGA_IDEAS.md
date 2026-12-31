@@ -166,3 +166,22 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static sample
 
 Coverage note: 4 substantive proposals supported by this sampled scope; no padding or runtime proof.
 
+
+
+## 2026-12-31
+
+Default branch `development` at [`711e08fe85f9`](https://github.com/hrabanazviking/Runa-Agent-Digital-Being/tree/711e08fe85f924300f4252919eede050a585192c); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **docs/architecture/DATA_FLOW.md §5.2** — Specify a recovery receipt distinguishing rehydrated state from tasks awaiting re-verification.
+   - Payoff: Makes startup recovery outcome explicit.
+   - Check: Mock restored context with one unresolved task.
+2. **docs/architecture/DATA_FLOW.md §6.3** — Specify a cross-surface handoff generation for the action itself separate from conversation key.
+   - Payoff: Avoid stale follow-up applying to a later task.
+   - Check: Mock two consecutive handoffs in the same conversation.
+3. **docs/architecture/DOMAIN_MAP.md §11** — Introduce a compact cross-cutting dependency table keyed by capability rather than only directory.
+   - Payoff: Clarifies which subsystem provides shared diagnostics.
+   - Check: Review two adapters sharing a runtime service.
+
+Coverage note: 3 qualifying public proposals; bounded sample, no code changes or tests executed.
