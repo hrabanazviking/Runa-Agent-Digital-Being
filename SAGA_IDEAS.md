@@ -185,3 +185,28 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Review two adapters sharing a runtime service.
 
 Coverage note: 3 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `development` at [`8755257c6fec`](https://github.com/hrabanazviking/Runa-Agent-Digital-Being/tree/8755257c6fec81acd3d6966e921daeb16b0ff97a); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **docs/architecture/DATA_FLOW.md §2.2** — Design: durable receipt boundary: Differentiate displayed reply from persisted turn using independent write receipt and retry status.
+   - Payoff: Asynchronous persistence remains honest.
+   - Check: Mock delivered reply and failed write followed by retry..
+2. **docs/architecture/DATA_FLOW.md §3** — Design: schema version: Add event schema version separate from correlation and causation ID.
+   - Payoff: Supports replay across upgrades.
+   - Check: Old synthetic event handled by explicit migration..
+3. **docs/architecture/DATA_FLOW.md §4** — Design: independent snapshot revisions: Expose source revision and retrieval time when composing cache-backed world context.
+   - Payoff: Stale views can be recognized.
+   - Check: Mock unavailable world bridge and previous cached version..
+4. **docs/architecture/DATA_FLOW.md §6.1** — Design: conversation key scope: Define collision-resistant internal identity including adapter instance, account, thread and user scope.
+   - Payoff: Avoid unintended cross-conversation context merging.
+   - Check: Two fictional adapters with same thread number..
+5. **docs/architecture/DATA_FLOW.md §7** — Design: multiple task transitions: Describe deterministic ordering for a turn closing one task and opening another, not just typical zero or one.
+   - Payoff: Allows complete causal ledger.
+   - Check: Synthetic reply with two transitions..
+
+Coverage note: 5 qualifying public proposals; bounded sample, no code changes or tests executed.
